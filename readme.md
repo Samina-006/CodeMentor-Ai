@@ -1,118 +1,126 @@
-#  CodeMentor AI
 
-CodeMentor AI is a local AI-powered C++ programming tutor built with **Python, Streamlit, and Ollama**.
+# CodeMentor AI
 
-It is designed to help students learn C++ programming through an interactive chat interface while keeping the assistant focused specifically on C++ related questions.
+An AI-powered C++ programming tutor built using
+Python, Streamlit, Ollama, and GPT-OSS 20B.
 
-##  Features
+CodeMentor AI provides an interactive learning
+environment that helps students understand programming
+concepts, debug code, and solve algorithmic problems
+through task-specific prompting and streaming LLM
+responses.
 
--  **C++ Tutor Mode**
-  - Explains C++ concepts in beginner-friendly language
-  - Provides examples and code
-  - Highlights common mistakes
+## Project Objectives
 
--  **Debug Code Mode**
-  - Finds syntax errors
-  - Finds logical errors
-  - Explains runtime problems
-  - Provides corrected C++ code
+- Make C++ programming easier to understand.
+- Explore LLM-based educational applications.
+- Implement task-specific system prompting.
+- Generate structured programming explanations.
+- Integrate language models into interactive applications.
 
--  **Explain Code Mode**
-  - Explains C++ programs step by step
-  - Covers variables, loops, functions, pointers, classes, STL and more
+## Key Features
 
--  **Problem Solver Mode**
-  - Understands programming problems
-  - Develops an approach and algorithm
-  - Generates C++ solutions
-  - Explains time and space complexity
+- Four specialized learning modes
+- Three difficulty levels
+- Interactive chat interface
+- Streaming LLM responses
+- C++-focused system prompting
+- Conversation reset functionality
+- Algorithm and complexity explanations
 
--  **Difficulty Selection**
-  - Beginner
-  - Intermediate
-  - Advanced
+## Learning Modes
 
--  Interactive chat interface
--  Streaming AI responses
-- Start a new conversation anytime
--  restricted to C++ programming topics
+| Mode | Functionality |
+|---|---|
+| C++ Tutor | Concept explanations and examples |
+| Debug Code | Identifies potential programming errors |
+| Explain Code | Step-by-step code explanations |
+| Problem Solver | Algorithms, solutions and complexity analysis |
 
----
+## Difficulty Levels
 
-## Technologies Used
+- Beginner
+- Intermediate
+- Advanced
+
+## System Architecture
+
+```mermaid
+flowchart TD
+    A[User Input] --> B[Streamlit Interface]
+    B --> C[Learning Mode and Difficulty]
+    C --> D[System Prompt]
+    D --> E[Ollama Chat API]
+    E --> F[GPT-OSS 20B]
+    F --> G[Streaming Response]
+    G --> B
+```
+
+## Technical Methodology
+
+### Task-Specific Prompting
+
+The application constructs system prompts based on
+the selected learning mode and difficulty level.
+
+Each mode guides the language model toward a
+specific educational response format.
+
+### Domain-Specific Scope
+
+The assistant is instructed to focus on C++
+programming topics through system prompts.
+
+This provides prompt-based scope control rather
+than guaranteed enforcement.
+
+### Streaming Inference
+
+Responses are streamed through the Ollama API,
+allowing users to view generated text progressively
+instead of waiting for the complete response.
+
+## Technology Stack
 
 | Technology | Purpose |
 |---|---|
-| Python | Backend application logic |
-| Streamlit | Web-based user interface |
-| Ollama | Local/Cloud LLM communication |
-| GPT-OSS 20B | AI model used by the application |
-| Requests | Communication with the Ollama API |
+| Python | Application logic |
+| Streamlit | Interactive web interface |
+| Ollama | LLM integration |
+| GPT-OSS 20B | Language model |
+| Requests | API communication |
 
----
+## Model Configuration
 
-##  How It Works
+The current application uses:
 
-The application sends the user's question together with a system prompt to the Ollama chat API.
+`gpt-oss:20b-cloud`
 
-The system prompt restricts the AI to C++ programming and changes depending on the selected learning mode.
+The application interface runs locally, while
+the configured cloud model requires access
+to Ollama's cloud inference service.
 
-```text
-User
-  │
-  ▼
-Streamlit Interface
-  │
-  ▼
-Selected Learning Mode
-  │
-  ▼
-System Prompt
-  │
-  ▼
-Ollama API
-  │
-  ▼
-GPT-OSS 20B
-  │
-  ▼
-Streaming Response
-  │
-  ▼
-User
-```
-
----
-
-##  Project Structure
+## Project Structure
 
 ```text
-Task1_local_LLM/
-│
-├── app.py             # Main Streamlit application
-├── test_ollama.py     # Basic Ollama connection test
-├── README.md          # Project documentation
-├── .gitignore         # Files ignored by Git
-└── .streamlit/        # Streamlit configuration
+CodeMentor-Ai/
+├── app.py
+├── test_ollama.py
+├── .streamlit/
+├── .gitignore
+└── README.md
 ```
 
----
+## Installation
 
-##  Installation
-
-### 1. Clone the Repository
+### Clone the Repository
 
 ```bash
-git clone https://github.com/YOUR-USERNAME/YOUR-REPOSITORY.git
+git clone https://github.com/Samina-006/CodeMentor-Ai.git
+cd CodeMentor-Ai
 ```
 
-Move into the project directory:
-
-```bash
-cd YOUR-REPOSITORY
-```
-
-### 2. Create a Virtual Environment
+### Create a Virtual Environment
 
 Windows:
 
@@ -128,144 +136,97 @@ python3 -m venv .venv
 source .venv/bin/activate
 ```
 
-### 3. Install Dependencies
+### Install Dependencies
 
 ```bash
 pip install streamlit requests ollama
 ```
 
-### 4. Install and Run Ollama
+### Configure Ollama
 
-Install Ollama on your system and make sure the Ollama service is running.
+Install Ollama and ensure its service is running.
 
-The main application currently uses:
+Configure access to the required model:
 
-```text
-gpt-oss:20b-cloud
-```
+`gpt-oss:20b-cloud`
 
-Make sure the required model is available through your Ollama setup.
+Cloud model access may require authentication
+and an internet connection.
 
----
-
-##  Run the Application
-
-Run:
+### Run the Application
 
 ```bash
 streamlit run app.py
 ```
 
-Streamlit will start the application and provide a local address such as:
+Open http://localhost:8501 in your browser.
 
-```text
-http://localhost:8501
-```
+## Example Queries
 
-Open it in your browser.
+- Explain pointers in C++ using simple examples.
+- What is the difference between arrays and vectors?
+- Identify potential errors in this C++ program.
+- Solve the Two Sum problem using C++.
+- Explain the time complexity of merge sort.
 
----
+## Experimental Evaluation
 
-##  Available Learning Modes
+Future evaluation will focus on:
 
-### 🎓 C++ Tutor
+- Generated code correctness
+- Explanation quality
+- Response latency
+- Prompt adherence
+- Handling of unrelated questions
+- Performance across difficulty levels
 
-Provides:
+Formal benchmark results have not yet been
+established.
 
-1. Concept
-2. Simple example
-3. C++ code
-4. Code explanation
-5. Common mistakes
+## Current Limitations
 
-###  Debug Code
+- Generated code may contain errors.
+- System prompting does not guarantee strict
+  adherence to C++ topics.
+- The application does not currently execute
+  or independently validate generated code.
+- Response quality depends on the language model.
+- Cloud inference requires service availability.
 
-Analyzes submitted C++ code for:
+## Future Work
 
-- Syntax errors
-- Logical errors
-- Runtime problems
-- Possible improvements
-
-###  Explain Code
-
-Explains important elements of C++ programs including:
-
-- Variables
-- Data types
-- Functions
-- Loops
-- Conditions
-- Arrays
-- Pointers
-- Classes
-- Objects
-- STL
-
-###  Problem Solver
-
-Programming problems are answered using:
-
-1. Problem Understanding
-2. Approach
-3. Algorithm
-4. C++ Solution
-5. Explanation
-6. Time Complexity
-7. Space Complexity
-
----
-
-##  Example Questions
-
-```text
-Explain pointers in C++ in simple words.
-```
-
-```text
-What is the difference between a vector and an array in C++?
-```
-
-```text
-Debug this C++ program.
-```
-
-```text
-Solve the Two Sum problem using C++.
-```
-
----
-
-##  Scope Control
-
-CodeMentor AI is designed specifically for **C++ programming**.
-
-Questions unrelated to C++ are rejected so that the system remains focused as a programming tutor.
-
----
-
-##  Future Improvements
-
-Possible future improvements include:
-
-- User authentication
-- Conversation history
-- Code execution support
+- Automated code execution and validation
 - Syntax highlighting
-- Multiple AI model selection
-- Saving previous conversations
-- Exporting explanations
+- Multiple model support
+- Persistent conversation history
 - Programming quizzes
-- Progress tracking
+- Student progress tracking
+- Systematic LLM evaluation
+- Fully local inference configuration
 
----
+## Learning Outcomes
 
-##  Author
+This project explores:
 
-Developed as a Local LLM / AI programming tutor project.
+- Large Language Model integration
+- Prompt engineering
+- Domain-specific AI assistants
+- Streaming response generation
+- API integration
+- Interactive AI application development
 
----
+## Author
 
-##  Support
+**Samina Shahid**
 
-If you find this project useful, consider giving the repository a star on GitHub.
+BS Computer Science | Focus in Artificial Intelligence
+
+Quaid-i-Azam University, Islamabad, Pakistan
+
+[GitHub](https://github.com/Samina-006)
+
+## Disclaimer
+
+This project is intended for educational and
+experimental purposes. AI-generated code and
+explanations should be independently verified.
